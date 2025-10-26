@@ -1,0 +1,161 @@
+/*
+ * Dashboard.css
+ * Styles for the StudentDashboard React application
+ */
+
+/* --- Global Styles & Layout --- */
+
+.student-dashboard {
+  font-family: 'Arial', sans-serif;
+  background-color: #f4f7f9; /* Light background for the whole page */
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  background-color: #007bff; /* Primary blue color */
+  color: white;
+  padding: 20px 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+/* --- Header Content and Logout Button Styles --- */
+
+.header-content {
+    /* Use Flexbox to align the title and the button */
+    display: flex;
+    justify-content: space-between; /* Puts space between the title and the button */
+    align-items: center;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 2em;
+}
+
+.logout-button {
+    background-color: #dc3545; /* Red for logout/danger */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.logout-button:hover {
+    background-color: #c82333; /* Darker red on hover */
+}
+
+.logout-button:active {
+    transform: translateY(1px); /* Simple click effect */
+}
+
+/* --- Content Grid Layout --- */
+
+.dashboard-content {
+  display: grid;
+  /* Define columns: three equal columns on large screens */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px; /* Space between cards */
+}
+
+/* --- Responsive Design Adjustments --- */
+
+@media (max-width: 1024px) {
+  .dashboard-content {
+    /* Two columns on medium screens */
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-content {
+    /* Single column on small screens (mobile view) */
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+  .dashboard-header {
+      padding: 15px 20px;
+  }
+  .dashboard-header h1 {
+      font-size: 1.5em;
+  }
+}
+
+
+/* --- Card Component Styles --- */
+
+.dashboard-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
+  border-left: 5px solid #007bff; /* Default accent color */
+  transition: transform 0.2s;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-3px); /* Slight lift effect on hover */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-card h2 {
+  color: #333;
+  font-size: 1.5em;
+  margin-top: 0;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #e9ecef; /* Separator line */
+  padding-bottom: 10px;
+}
+
+/* --- List Styles (Courses, Assignments, Announcements) --- */
+
+.dashboard-card ul {
+  list-style: none; /* Remove default bullet points */
+  padding: 0;
+  margin: 0;
+}
+
+.dashboard-card li {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee; /* Light separator for list items */
+  color: #555;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Ensure course list items wrap for announcements/long names */
+.dashboard-card:nth-child(3) li { 
+    display: block;
+    line-height: 1.4;
+}
+
+.dashboard-card li:last-child {
+  border-bottom: none; /* No border on the last item */
+}
+
+/* Specific styling for list items (e.g., grades or due dates) */
+.dashboard-card li span {
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* Targeting specific cards for subtle color differentiation */
+.dashboard-content > .dashboard-card:nth-child(1) { /* CourseList */
+    border-left-color: #28a745; /* Green */
+}
+
+.dashboard-content > .dashboard-card:nth-child(2) { /* UpcomingAssignments */
+    border-left-color: #ffc107; /* Yellow/Warning */
+}
+
+.dashboard-content > .dashboard-card:nth-child(3) { /* Announcements */
+    border-left-color: #dc3545; /* Red/Danger */
+}
